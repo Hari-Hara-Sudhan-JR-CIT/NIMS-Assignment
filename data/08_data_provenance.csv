@@ -1,0 +1,19 @@
+field,value
+dataset_name,NIMS Starrydata2 ThermoelectricMaterials / processed student benchmark subset
+upstream_source_url,https://starrydata.github.io/starrydata_datasets/
+upstream_repo_url,https://github.com/starrydata/starrydata_datasets
+primary_citation,"Katsura et al., Starrydata: from published plots to shared materials data, STAM:Methods 5 (2025) 2506976; DOI 10.1080/27660400.2025.2506976"
+license,Creative Commons Attribution 4.0 International (CC BY 4.0)
+license_url,https://creativecommons.org/licenses/by/4.0/
+changes,Processed/filtered 8000-row subset; composition descriptors engineered in previous benchmark; withheld original test ZT in student version
+source_version_warning,Original upstream daily snapshot timestamp was not embedded in previous processed benchmark; use these distributed CSVs for exact reproduction
+data_origin,"Repackaged from instructor-provided analysis_upload.zip (original_outputs), not live-dowloaded or re-digitized"
+records_total,8000
+training_rows,6197
+blind_test_rows,1803
+regression_label,"ZT, unitless, observed experimental value"
+classifier_definition,ZT >= 1.0 (optional extension: ZT >= 1.5)
+student_blind_test_ZT,WITHHELD - submit blind predictions; instructor holds labels
+joining_key,row_id across all CSV inputs
+original_sample_join_note,"If obtaining raw Starrydata CSVs, join by (SID, sample_id), not sample_id alone"
+reporting_note,Source-paper DOIs retained for attribution. Observations can differ due to doping and processing conditions.

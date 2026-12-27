@@ -1,0 +1,76 @@
+column_name,role,description,origin_file
+row_id,join_key,"Unique processed row identifier; use only for joining files and predictions, never as an ML predictor.",01_training_labeled.csv
+SID,metadata,"Starrydata paper/sample identifiers; same sample_id may occur under different papers; use (SID, sample_id) together if needed. Do not train on ID.",01_training_labeled.csv
+sample_id,metadata,"Starrydata paper/sample identifiers; same sample_id may occur under different papers; use (SID, sample_id) together if needed. Do not train on ID.",01_training_labeled.csv
+formula,metadata,Reported formula; may be parsed into new valid descriptors; document composition/doping limitations.,01_training_labeled.csv
+chemical_system,group_metadata,"Elements present (e.g. Bi-Te); use for chemistry-held-out grouping, not directly as a categorical memorization feature.",01_training_labeled.csv
+temp_bin_K,metadata,Temperature bin for audits and stratified reporting; temperature_K is the primary continuous predictor.,01_training_labeled.csv
+DOI,group_metadata,"Original article DOI; use for publication-held-out grouping and attribution, not as a predictor.",01_training_labeled.csv
+n_elements,feature,Number of distinct elements in the formula.,01_training_labeled.csv
+max_fraction,feature,Largest atomic/composition fraction among elements.,01_training_labeled.csv
+composition_entropy,feature,"Entropy of elemental fractions, a descriptor of composition diversity.",01_training_labeled.csv
+fraction_heavy_Z50,feature,Fraction of formula atoms in the specified atomic-number category.,01_training_labeled.csv
+atomic_number_mean,feature,Element-property mean across nominal composition.,01_training_labeled.csv
+atomic_number_std,feature,Element-property standard deviation across nominal composition.,01_training_labeled.csv
+atomic_number_range,feature,Element-property max-minus-min across constituent elements.,01_training_labeled.csv
+atomic_mass_mean,feature,Element-property mean across nominal composition.,01_training_labeled.csv
+atomic_mass_std,feature,Element-property standard deviation across nominal composition.,01_training_labeled.csv
+atomic_mass_range,feature,Element-property max-minus-min across constituent elements.,01_training_labeled.csv
+covalent_radius_mean,feature,Element-property mean across nominal composition.,01_training_labeled.csv
+covalent_radius_std,feature,Element-property standard deviation across nominal composition.,01_training_labeled.csv
+covalent_radius_range,feature,Element-property max-minus-min across constituent elements.,01_training_labeled.csv
+vdw_radius_mean,feature,Element-property mean across nominal composition.,01_training_labeled.csv
+vdw_radius_std,feature,Element-property standard deviation across nominal composition.,01_training_labeled.csv
+vdw_radius_range,feature,Element-property max-minus-min across constituent elements.,01_training_labeled.csv
+outer_electrons_mean,feature,Element-property mean across nominal composition.,01_training_labeled.csv
+outer_electrons_std,feature,Element-property standard deviation across nominal composition.,01_training_labeled.csv
+outer_electrons_range,feature,Element-property max-minus-min across constituent elements.,01_training_labeled.csv
+period_mean,feature,Element-property mean across nominal composition.,01_training_labeled.csv
+period_std,feature,Element-property standard deviation across nominal composition.,01_training_labeled.csv
+period_range,feature,Element-property max-minus-min across constituent elements.,01_training_labeled.csv
+ZT,label,Observed dimensionless thermoelectric figure of merit. Available for training only.,01_training_labeled.csv
+temperature_K,input_feature,"Experimental measurement temperature, Kelvin.",01_training_labeled.csv
+temperature_1000K,feature,Temperature in units of 1000 kelvin; redundant with temperature_K.,03_additional_descriptors.csv
+temperature_squared_1e6,feature,Squared temperature divided by 1e6; nonlinear transform of temperature_K.,03_additional_descriptors.csv
+temperature_inverse_1000K,feature,Inverse-temperature feature scaled by 1000; redundant with temperature_K.,03_additional_descriptors.csv
+mass_harmonic_mean,feature,Element-property mean across nominal composition.,03_additional_descriptors.csv
+mass_geometric_mean,feature,Element-property mean across nominal composition.,03_additional_descriptors.csv
+mass_coefficient_variation,feature,Variation of elemental attributes across nominal composition.,03_additional_descriptors.csv
+covalent_radius_coefficient_variation,feature,Variation of elemental attributes across nominal composition.,03_additional_descriptors.csv
+mass_pairwise_disorder,feature,Pairwise element-property mismatch descriptor across nominal composition.,03_additional_descriptors.csv
+radius_pairwise_disorder,feature,Pairwise element-property mismatch descriptor across nominal composition.,03_additional_descriptors.csv
+outer_electron_pairwise_disorder,feature,Pairwise element-property mismatch descriptor across nominal composition.,03_additional_descriptors.csv
+max_atomic_number,feature,Numeric composition/element-property descriptor; use for feature-set experiments after checking meaning.,03_additional_descriptors.csv
+min_atomic_number,feature,Numeric composition/element-property descriptor; use for feature-set experiments after checking meaning.,03_additional_descriptors.csv
+fraction_light_elements_Z20,feature,Fraction of formula atoms in the specified atomic-number category.,03_additional_descriptors.csv
+fraction_very_heavy_elements_Z70,feature,Fraction of formula atoms in the specified atomic-number category.,03_additional_descriptors.csv
+stoich_l2,feature,Aggregate of nominal elemental stoichiometric fractions.,03_additional_descriptors.csv
+stoich_l3,feature,Aggregate of nominal elemental stoichiometric fractions.,03_additional_descriptors.csv
+stoich_l5,feature,Aggregate of nominal elemental stoichiometric fractions.,03_additional_descriptors.csv
+frac_Sb,feature,Fraction of element Sb in the nominal composition.,03_additional_descriptors.csv
+frac_Te,feature,Fraction of element Te in the nominal composition.,03_additional_descriptors.csv
+frac_Sn,feature,Fraction of element Sn in the nominal composition.,03_additional_descriptors.csv
+frac_Co,feature,Fraction of element Co in the nominal composition.,03_additional_descriptors.csv
+frac_Bi,feature,Fraction of element Bi in the nominal composition.,03_additional_descriptors.csv
+frac_Se,feature,Fraction of element Se in the nominal composition.,03_additional_descriptors.csv
+frac_O,feature,Fraction of element O in the nominal composition.,03_additional_descriptors.csv
+frac_Cu,feature,Fraction of element Cu in the nominal composition.,03_additional_descriptors.csv
+frac_Fe,feature,Fraction of element Fe in the nominal composition.,03_additional_descriptors.csv
+frac_Pb,feature,Fraction of element Pb in the nominal composition.,03_additional_descriptors.csv
+frac_Ti,feature,Fraction of element Ti in the nominal composition.,03_additional_descriptors.csv
+frac_Ge,feature,Fraction of element Ge in the nominal composition.,03_additional_descriptors.csv
+frac_Ni,feature,Fraction of element Ni in the nominal composition.,03_additional_descriptors.csv
+frac_Ag,feature,Fraction of element Ag in the nominal composition.,03_additional_descriptors.csv
+frac_In,feature,Fraction of element In in the nominal composition.,03_additional_descriptors.csv
+frac_S,feature,Fraction of element S in the nominal composition.,03_additional_descriptors.csv
+frac_Si,feature,Fraction of element Si in the nominal composition.,03_additional_descriptors.csv
+frac_Zn,feature,Fraction of element Zn in the nominal composition.,03_additional_descriptors.csv
+frac_Mg,feature,Fraction of element Mg in the nominal composition.,03_additional_descriptors.csv
+frac_Ba,feature,Fraction of element Ba in the nominal composition.,03_additional_descriptors.csv
+frac_Ca,feature,Fraction of element Ca in the nominal composition.,03_additional_descriptors.csv
+frac_Zr,feature,Fraction of element Zr in the nominal composition.,03_additional_descriptors.csv
+frac_Mn,feature,Fraction of element Mn in the nominal composition.,03_additional_descriptors.csv
+frac_Sr,feature,Fraction of element Sr in the nominal composition.,03_additional_descriptors.csv
+frac_Yb,feature,Fraction of element Yb in the nominal composition.,03_additional_descriptors.csv
+cv_fold_chemistry,validation_key,"Fixed 0-4 validation fold label for specified grouping protocol. Use only to split, never as a feature.",05_fixed_training_cv_folds.csv
+cv_fold_publication,validation_key,"Fixed 0-4 validation fold label for specified grouping protocol. Use only to split, never as a feature.",05_fixed_training_cv_folds.csv
